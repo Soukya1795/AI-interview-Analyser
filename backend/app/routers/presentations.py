@@ -14,8 +14,13 @@ from .. import config
 
 router = APIRouter(prefix="/presentations", tags=["Presentations"])
 
-# Allowed audio file types
-ALLOWED_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".flac", ".webm"}
+# Allowed audio and video file types (Whisper can extract audio from video files via ffmpeg)
+ALLOWED_EXTENSIONS = {
+    # Audio formats
+    ".mp3", ".wav", ".m4a", ".ogg", ".flac", ".webm", ".aac", ".wma",
+    # Video formats (Whisper extracts audio automatically)
+    ".mp4", ".mov", ".avi", ".mkv", ".wmv", ".mpeg", ".mpg",
+}
 MAX_FILE_SIZE_BYTES = config.MAX_FILE_SIZE_MB * 1024 * 1024
 
 
